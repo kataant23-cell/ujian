@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c2d">
+<title>Ulangan Harian Informatika XII | SMA BOASH EXCELLENT</title>
+<style>
+:root{--green:#123c2d;--green2:#1d5942;--gold:#d8ad4b;--cream:#f7f8f4;--ink:#18251e;--muted:#68766e;--line:#e1e8e1;--white:#fff;--red:#b93838}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#0d3024,#1c5a41);color:white;padding:28px 18px 34px;border-bottom:5px solid var(--gold)}
+.head{max-width:1050px;margin:auto;display:flex;align-items:center;gap:16px}.crest{width:58px;height:58px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:18px;flex:none}
+h1{font-size:clamp(21px,4vw,32px);margin:0 0 5px;letter-spacing:.2px}.sub{color:#e5eee8;font-size:14px}.school{font-weight:800;letter-spacing:1.2px;font-size:12px;color:#f0cf7b;margin-top:7px}
+main{max-width:1050px;margin:25px auto;padding:0 16px 55px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 8px 28px #173b2810;margin-bottom:18px}
+h2{margin:0 0 14px;color:var(--green);font-size:21px}.intro{color:var(--muted);line-height:1.65;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}.field input{width:100%;padding:14px 13px;border:1px solid #cbd7ce;border-radius:11px;font:inherit;font-size:16px;outline:none}.field input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1d59421a}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;font-weight:800;font-size:16px;padding:15px 22px;cursor:pointer;min-height:52px;transition:.15s}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.btn.gold{background:var(--gold);color:#203126}.btn.secondary{background:#edf2ed;color:var(--green);border:1px solid var(--line)}
+.note{padding:13px 15px;border-radius:12px;background:#f5f2e8;color:#675323;font-size:13px;line-height:1.55;margin:15px 0}.rules{padding-left:19px;color:#536158;line-height:1.8;font-size:14px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.timer{font-size:24px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;background:#edf4ee;padding:10px 15px;border-radius:12px}.timer.warning{background:#fff0e9;color:var(--red)}
+.progress-wrap{height:8px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:15px 0}.progress{height:100%;width:0;background:var(--gold);transition:width .2s}
+.qmeta{font-size:13px;color:var(--muted);font-weight:700}.question{font-size:18px;font-weight:750;line-height:1.55;margin:15px 0 18px;white-space:pre-wrap}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px;border-radius:12px;cursor:pointer;line-height:1.5;transition:.12s}.option:hover{border-color:#9bb5a3;background:#f8fbf8}.option.selected{border:2px solid var(--green2);background:#eef5ef;padding:13px}.option input{margin-top:4px;accent-color:var(--green);width:17px;height:17px;flex:none}.optletter{font-weight:850;color:var(--green);min-width:20px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}.nav .btn{flex:1}.numbers{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.num{width:35px;height:35px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--muted);font-weight:750;cursor:pointer}.num.done{background:#eaf2eb;border-color:#b8cfbd;color:var(--green)}.num.current{outline:2px solid var(--gold);border-color:var(--gold)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f1f5f1;color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.5px}td.score{font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}.status{font-size:12px;font-weight:800;padding:5px 9px;border-radius:30px;display:inline-block}.pass{background:#e4f3e7;color:#21653a}.fail{background:#fff0e9;color:#a43c2e}.empty{text-align:center;color:var(--muted);padding:25px}.small{font-size:12px;color:var(--muted);line-height:1.6}.result-score{font-size:56px;font-weight:950;color:var(--green);line-height:1.1}.result-center{text-align:center;padding:12px}.alert{border-radius:12px;padding:14px;background:#fff1ed;color:#963b30;font-weight:700;line-height:1.5}
+footer{text-align:center;color:#839087;font-size:12px;padding:0 15px 28px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.crest{width:48px;height:48px;border-radius:13px}.nav .btn{min-width:100%}.question{font-size:17px}.timer{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="crest">BE</div><div><h1>Ulangan Harian Informatika</h1><div class="sub">Kelas XII ICC · Tahun Pelajaran 2026/2027</div><div class="school">SMA BOASH EXCELLENT · BOGOR</div></div></div></header>
+<main>
+<section class="panel" id="loginPanel">
+<h2>Identitas Peserta</h2>
+<p class="intro">Isi identitas dengan benar sebelum memulai ujian. Pastikan perangkat dan koneksi internet siap digunakan.</p>
+<div class="grid">
+ <div class="field"><label for="studentName">Nama lengkap</label><input id="studentName" maxlength="70" autocomplete="name" placeholder="Masukkan nama lengkap"></div>
+ <div class="field"><label for="studentClass">Kelas</label><input id="studentClass" maxlength="30" placeholder="Contoh: XII ICC 1"></div>
+ <div class="field"><label for="examToken">Token ujian</label><input id="examToken" type="password" placeholder="Masukkan token ujian"></div>
+</div>
+<div class="note"><b>Ketentuan ujian</b><br>30 soal pilihan ganda · Waktu 30 menit · Setiap soal bernilai sama · KKM 76. Perpindahan ke tab/aplikasi lain saat ujian berlangsung akan terdeteksi dan ujian otomatis dikumpulkan.</div>
+<ul class="rules"><li>Kerjakan secara mandiri.</li><li>Pilih satu jawaban paling tepat pada setiap soal.</li><li>Jawaban tersimpan pada perangkat selama sesi ujian berlangsung.</li><li>Setelah waktu habis, jawaban dikumpulkan otomatis.</li></ul>
+<button class="btn gold" id="startBtn">Mulai Ujian</button>
+<div id="loginError" class="small" style="color:#b93838;margin-top:10px" role="alert"></div>
+</section>
+
+<section class="panel hidden" id="examPanel">
+ <div class="topline"><div><div class="qmeta" id="candidateLabel">Peserta</div><h2 style="margin:4px 0 0">Lembar Ujian</h2></div><div class="timer" id="timer">30:00</div></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="topline"><span class="qmeta" id="questionCount">Soal 1 dari 30</span><span class="qmeta" id="answeredCount">Terjawab 0/30</span></div>
+ <div class="question" id="questionText"></div>
+ <div class="options" id="options"></div>
+ <div class="nav"><button class="btn secondary" id="prevBtn">← Sebelumnya</button><button class="btn" id="nextBtn">Selanjutnya →</button><button class="btn gold hidden" id="finishBtn">Kumpulkan Jawaban</button></div>
+ <div class="qmeta" style="margin-top:20px">Navigasi soal</div><div class="numbers" id="numbers"></div>
+ <p class="small">Jika Anda berpindah tab atau meninggalkan halaman, sistem akan mengakhiri ujian secara otomatis.</p>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+ <div class="result-center"><div class="qmeta">HASIL ULANGAN HARIAN</div><div class="result-score" id="resultScore">0</div><div id="resultStatus"></div><p id="resultDetail" class="intro"></p></div>
+ <div id="integrityMessage" class="hidden alert"></div>
+ <div class="note" id="saveMessage">Hasil ujian sedang disimpan.</div>
+ <button class="btn secondary" onclick="document.getElementById('leaderboard').scrollIntoView({behavior:'smooth'})">Lihat Tabel Nilai Peserta</button>
+</section>
+
+<section class="panel" id="leaderboard">
+ <div class="topline"><div><h2 style="margin-bottom:4px">Tabel Nilai Peserta</h2><div class="small">Hasil peserta ditampilkan setelah ujian dikumpulkan.</div></div><span class="qmeta" id="connectionState">Mode lokal</span></div>
+ <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>No.</th><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Status</th><th>Waktu selesai</th></tr></thead><tbody id="scoreRows"><tr><td colspan="6" class="empty">Belum ada hasil ujian.</td></tr></tbody></table></div>
+ <p class="small" id="boardHint">Mode lokal hanya menampilkan nilai yang tersimpan pada browser/perangkat ini. Hubungkan Firebase untuk berbagi nilai secara live antarpeserta dan perangkat.</p>
+</section>
+</main>
+<footer>SMA BOASH EXCELLENT · Informatika Kelas XII · Ujian berbasis web</footer>
+
+<!-- Firebase compat SDK. Isi konfigurasi Firebase pada bagian FIREBASE_CONFIG di bawah untuk papan nilai lintas perangkat. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const EXAM_TOKEN = "informatika2026";
+const KKM = 76;
+const DURATION_SECONDS = 30 * 60;
+
+// Untuk papan nilai live lintas perangkat: buat Firebase project, aktifkan
+// Authentication > Anonymous dan Realtime Database, lalu tempel konfigurasi web di sini.
+const FIREBASE_CONFIG = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://ISI_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "ISI_PROJECT_ID",
+  appId: "ISI_APP_ID"
+};
+
+const QUESTIONS = [
+{q:"Perhatikan kode berikut:\nconst int led = 8;\nconst int tombol = 3;\nvoid setup() { pinMode(led, OUTPUT); pinMode(tombol, INPUT); }\nvoid loop() { if (digitalRead(tombol) == HIGH) { digitalWrite(led, HIGH); } else { digitalWrite(led, LOW); } }\nLED tidak menyala saat tombol ditekan di Wokwi. Penyebab yang paling mungkin adalah....",o:["Pin LED harus diganti menjadi pin 13","Tombol perlu menggunakan INPUT_PULLUP","Fungsi digitalWrite salah tempat","Variabel harus diletakkan di dalam loop()","Harus menambahkan Serial.begin(9600)"],a:1},
+{q:"Manakah pernyataan yang benar mengenai dua kode berikut?\nKode A: digitalWrite(13, HIGH); delay(800); digitalWrite(13, LOW); delay(800);\nKode B: digitalWrite(13, HIGH); delay(300); digitalWrite(13, LOW); delay(300);",o:["Kode A membuat LED berkedip lebih cepat","Kode B membuat LED berkedip lebih cepat","Kedua kode menghasilkan kedipan yang sama","Kode A membuat LED menyala terus","Kode B tidak dapat dijalankan"],a:1},
+{q:"Urutan prioritas CSS dari yang tertinggi ke terendah adalah....",o:["Eksternal → Internal → Inline","Internal → Eksternal → Inline","Inline → Internal → Eksternal","Inline → Eksternal → Internal","Internal → Inline → Eksternal"],a:2},
+{q:"Siswa memperhatikan bahwa hampir semua sistem login memiliki langkah: minta username → minta password → verifikasi → beri akses. Kegiatan mengenali kesamaan ini disebut....",o:["Dekomposisi","Abstraksi","Pengenalan pola","Penyusunan algoritma","Debugging"],a:2},
+{q:"Perhatikan kode berikut:\n<h1 style=\"color: red;\">Judul Utama</h1>\n<style> h1 { color: blue; font-size: 24px; } </style>\nWarna teks yang akan ditampilkan adalah....",o:["Biru","Merah","Hitam","Campuran merah dan biru","Bergantung pada browser"],a:1},
+{q:"Apa yang terjadi jika perintah digitalWrite(13, HIGH); ditulis di dalam fungsi setup() dan tidak ada perintah lain di loop()?",o:["LED berkedip terus-menerus","LED menyala sekali dan tetap menyala","LED tidak menyala sama sekali","LED menyala hanya selama 1 detik","Program mengalami error"],a:1},
+{q:"Seorang siswa membuat beberapa alternatif langkah penyelesaian masalah, kemudian memilih yang paling efisien. Kegiatan ini paling dekat dengan....",o:["Hanya dekomposisi","Hanya abstraksi","Evaluasi dan pemilihan algoritma terbaik","Pengenalan pola saja","Debugging program"],a:2},
+{q:"Penggunaan CSS Inline paling tepat dilakukan ketika....",o:["Ingin membuat style yang sama untuk seluruh website","Hanya ingin mengubah tampilan satu elemen secara cepat","Bekerja dalam tim besar","Ingin memisahkan file HTML dan CSS","Website memiliki ratusan halaman"],a:1},
+{q:"Perhatikan dua cara membuat teh:\nCara A: Siapkan gelas → masukkan teh → tuang air panas → tambah gula → aduk\nCara B: Siapkan bahan → seduh teh → maniskan → sajikan\nPernyataan yang tepat adalah....",o:["Cara A lebih bersifat abstraksi","Cara B lebih bersifat abstraksi karena menyembunyikan detail","Kedua cara tidak berhubungan dengan berpikir komputasional","Cara A adalah pengenalan pola","Cara B lebih detail daripada Cara A"],a:1},
+{q:"Seorang siswa menulis kode berikut agar LED menyala hanya saat tombol ditekan:\nvoid loop() { digitalWrite(13, HIGH); if (digitalRead(2) == HIGH) { digitalWrite(13, LOW); } }\nMengapa kode tersebut tidak sesuai dengan keinginan siswa?",o:["Karena LED akan selalu menyala, kecuali tombol ditekan","Karena pin 13 tidak dapat digunakan","Karena harus menggunakan analogWrite","Karena digitalRead harus ditulis di setup()","Karena tombol harus dihubungkan ke pin 13"],a:0},
+{q:"Siswa menyederhanakan masalah “membuat sistem perpustakaan” dengan mengabaikan dulu detail laporan statistik dan fokus pada proses peminjaman serta pengembalian buku. Pendekatan ini disebut....",o:["Pengenalan pola","Dekomposisi","Abstraksi","Algoritma","Iterasi"],a:2},
+{q:"Cara terbaik untuk menerapkan style yang sama pada website sekolah yang terdiri dari 20 halaman adalah....",o:["Menulis semua style secara inline","Menggunakan internal CSS di setiap halaman","Menggunakan satu file CSS eksternal","Mencampur inline dan internal","Tidak perlu menggunakan CSS"],a:2},
+{q:"Manakah contoh penerapan dekomposisi yang paling tepat dalam membuat program sederhana?",o:["Langsung menulis semua kode tanpa perencanaan","Membagi program menjadi bagian input, proses, dan output","Hanya fokus pada tampilan saja","Mengabaikan semua kesalahan","Menyalin kode dari internet"],a:1},
+{q:"Manakah yang termasuk contoh algoritma yang baik?",o:["“Masak nasi sampai matang”","“Kerjakan tugas sampai selesai”","“Ambil beras 200g → cuci → masukkan rice cooker → tambah air 400ml → tekan cook → tunggu selesai”","“Buat website yang menarik”","“Pelajari informatika dengan tekun”"],a:2},
+{q:"Perhatikan kode berikut:\nint nilai = analogRead(A0);\nanalogWrite(9, nilai);\nMengapa kode di atas kurang tepat untuk mengatur kecerahan LED?",o:["Karena pin 9 bukan pin PWM","Karena nilai analogRead (0–1023) melebihi batas analogWrite (0–255)","Karena harus menggunakan digitalWrite","Karena A0 tidak dapat dibaca","Karena harus ditambahkan delay"],a:1},
+{q:"Perhatikan struktur kode berikut:\n<head><link rel=\"stylesheet\" href=\"style.css\"><style>p { color: green; }</style></head>\n<body><p style=\"color: red;\">Paragraf contoh</p></body>\nWarna teks paragraf yang ditampilkan adalah....",o:["Hijau","Merah","Hitam","Bergantung pada file style.css","Campuran hijau dan merah"],a:1},
+{q:"Siswa memecah langkah “Persiapkan bahan kue” menjadi: timbang tepung → kocok telur → masukkan gula → aduk rata. Kegiatan ini termasuk....",o:["Abstraksi","Pengenalan pola","Dekomposisi","Generalisasi","Optimasi"],a:2},
+{q:"Fungsi yang paling tepat untuk menyesuaikan nilai sensor (0–1023) agar sesuai dengan rentang analogWrite (0–255) adalah....",o:["digitalRead()","map()","delay()","pinMode()","Serial.begin()"],a:1},
+{q:"Manakah yang BUKAN merupakan ciri algoritma yang baik?",o:["Langkahnya jelas dan berurutan","Tidak ambigu","Dapat selesai dalam waktu wajar","Hanya bisa dipahami oleh pembuatnya","Memiliki langkah awal dan akhir yang jelas"],a:3},
+{q:"Seorang siswa ingin memindahkan style berikut ke CSS internal:\n<div style=\"background-color: yellow; padding: 20px;\">Konten</div>\nCara yang paling tepat adalah....",o:["Tetap membiarkan style di atribut style","Membuat class pada div, lalu menuliskan aturannya di tag <style>","Menghapus style-nya sama sekali","Memindahkan ke file JavaScript","Menulis ulang secara inline di setiap elemen"],a:1},
+{q:"Siswa membuat program penghitung tekanan tombol. Setiap kali tombol ditekan sebentar, angka bertambah 3–5 kali. Penyebab utamanya adalah....",o:["Tidak menggunakan Serial.begin","Tidak menerapkan debouncing","Pin tombol salah","Variabel penghitung bertipe int","LED tidak dihubungkan"],a:1},
+{q:"Keuntungan utama penggunaan array + perulangan untuk mengatur banyak LED adalah....",o:["Program menjadi lebih panjang","Lebih mudah jika ingin menambah atau mengurangi jumlah LED","Hanya bisa digunakan untuk 3 LED","Tidak bisa digunakan di Wokwi","Membuat LED menyala lebih terang"],a:1},
+{q:"Pendekatan yang paling tepat agar LED berkedip tepat 3 kali setiap kali tombol ditekan adalah....",o:["Menggunakan delay() yang sangat panjang di dalam loop()","Menggunakan perulangan for di dalam kondisi tombol ditekan","Menyalakan LED di setup()","Menggunakan analogRead","Menghubungkan LED ke pin analog"],a:1},
+{q:"Keuntungan utama memisahkan CSS ke dalam file eksternal adalah....",o:["Membuat HTML lebih panjang","Memudahkan kerja sama tim dan perawatan kode","Meningkatkan prioritas CSS","Membuat website hanya bisa dibuka di Chrome","Menghilangkan kebutuhan menulis HTML"],a:1},
+{q:"Siswa mengabaikan detail warna tombol dan jenis font terlebih dahulu, lalu fokus pada proses inti sistem absensi. Sikap ini menunjukkan konsep....",o:["Dekomposisi","Abstraksi","Pengenalan pola","Iterasi","Seleksi"],a:1},
+{q:"Manakah kode yang paling tepat untuk menyalakan 3 LED secara bergantian (satu per satu)?",o:["digitalWrite(2, HIGH); digitalWrite(3, HIGH); digitalWrite(4, HIGH);","digitalWrite(2, HIGH); delay(300); digitalWrite(2, LOW); digitalWrite(3, HIGH); delay(300); digitalWrite(3, LOW); digitalWrite(4, HIGH); delay(300); digitalWrite(4, LOW);","digitalWrite(2, LOW); digitalWrite(3, LOW); digitalWrite(4, LOW);","Menggunakan analogWrite pada ketiga pin","Menyalakan semua LED di dalam setup()"],a:1},
+{q:"Salah satu kelemahan utama menggunakan CSS Inline secara berlebihan adalah....",o:["Membuat file HTML menjadi lebih rapi","Sulit dirawat dan diubah jika style yang sama digunakan di banyak tempat","Mempercepat loading halaman","Meningkatkan keamanan website","Membuat website lebih responsif"],a:1},
+{q:"Seorang siswa ingin LED menyala jika tombol ditekan dan tetap menyala meskipun tombol sudah dilepas. LED baru mati jika tombol reset ditekan. Konsep yang dibutuhkan adalah....",o:["Menggunakan delay yang sangat lama","Menggunakan variabel status (flag)","Menggunakan analogRead","Menyalakan LED di setup()","Menghubungkan kedua tombol ke pin yang sama"],a:1},
+{q:"Manakah pernyataan yang paling tepat mengenai digitalWrite dan analogWrite?",o:["Kedua cara sama saja dan selalu bisa digunakan di semua pin","analogWrite hanya bisa digunakan di pin PWM dan dapat mengatur tingkat kecerahan","digitalWrite lebih bagus karena bisa mengatur kecerahan","analogWrite tidak bisa digunakan di pin 13","Kedua cara akan menghasilkan cahaya yang sama lemahnya"],a:1},
+{q:"Urutan kode yang paling tepat untuk membaca potensiometer dan menampilkannya di Serial Monitor adalah....",o:["Serial.begin(9600) di loop(), analogRead di setup()","Serial.begin(9600) di setup(), analogRead dan Serial.println di loop()","Semua perintah ditulis di setup()","Tidak perlu Serial.begin","analogRead ditulis sebelum pinMode"],a:1}
+];
+
+const $ = id => document.getElementById(id);
+let order=[], current=0, answers={}, remaining=DURATION_SECONDS, timerId=null, active=false, submitted=false;
+let student={name:"",klass:""}, db=null, firebaseReady=false;
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setupFirebase(){
+ const valid=FIREBASE_CONFIG.apiKey!=="ISI_API_KEY" && FIREBASE_CONFIG.projectId!=="ISI_PROJECT_ID" && FIREBASE_CONFIG.appId!=="ISI_APP_ID";
+ if(!valid || !window.firebase){$("connectionState").textContent="Mode lokal";return;}
+ try{
+  firebase.initializeApp(FIREBASE_CONFIG);
+  firebase.auth().signInAnonymously().then(()=>{
+   db=firebase.database();firebaseReady=true;
+   $("connectionState").textContent="Live · Terhubung";
+   $("boardHint").textContent="Papan nilai live aktif. Peserta yang membuka halaman ini dengan konfigurasi Firebase yang sama dapat melihat hasil peserta lain.";
+   db.ref("boash_informatika_xii/results").on("value",snap=>renderScores(Object.values(snap.val()||{})));
+  }).catch(err=>{$("connectionState").textContent="Mode lokal";console.error(err);});
+ }catch(e){console.error(e);$("connectionState").textContent="Mode lokal";}
+}
+function renderScores(list){
+ list.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+ if(!list.length){$("scoreRows").innerHTML='<tr><td colspan="6" class="empty">Belum ada hasil ujian.</td></tr>';return;}
+ $("scoreRows").innerHTML=list.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.name||"-")}</td><td>${escapeHtml(r.klass||"-")}</td><td class="score">${Number(r.score).toFixed(2)}</td><td><span class="status ${r.score>=KKM?'pass':'fail'}">${r.score>=KKM?'Tuntas':'Belum Tuntas'}</span></td><td>${escapeHtml(r.finishedAt||"-")}</td></tr>`).join("");
+}
+function updateProgress(){
+ const count=Object.keys(answers).length;
+ $("answeredCount").textContent=`Terjawab ${count}/${QUESTIONS.length}`;
+ $("progress").style.width=`${count/QUESTIONS.length*100}%`;
+ $("numbers").innerHTML=order.map((qidx,i)=>`<button class="num ${answers[qidx]!==undefined?'done':''} ${i===current?'current':''}" data-index="${i}" aria-label="Ke soal ${i+1}">${i+1}</button>`).join("");
+ document.querySelectorAll(".num").forEach(b=>b.addEventListener("click",()=>{current=Number(b.dataset.index);renderQuestion();}));
+}
+function renderQuestion(){
+ const qIndex=order[current], q=QUESTIONS[qIndex];
+ $("questionCount").textContent=`Soal ${current+1} dari ${QUESTIONS.length}`;
+ $("questionText").textContent=q.q;
+ $("options").innerHTML=q.o.map((opt,i)=>`<label class="option ${answers[qIndex]===i?'selected':''}"><input type="radio" name="answer" value="${i}" ${answers[qIndex]===i?'checked':''}><span class="optletter">${String.fromCharCode(65+i)}.</span><span>${escapeHtml(opt)}</span></label>`).join("");
+ document.querySelectorAll('input[name="answer"]').forEach(r=>r.addEventListener("change",e=>{answers[qIndex]=Number(e.target.value);renderQuestion();}));
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").classList.toggle("hidden",current===QUESTIONS.length-1);
+ $("finishBtn").classList.toggle("hidden",current!==QUESTIONS.length-1);
+ updateProgress();
+}
+function tick(){
+ remaining--;const m=Math.floor(remaining/60),s=remaining%60;
+ $("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ $("timer").classList.toggle("warning",remaining<=300);
+ if(remaining<=0)finishExam("Waktu ujian habis");
+}
+function startExam(){
+ const name=$("studentName").value.trim(), klass=$("studentClass").value.trim(), token=$("examToken").value.trim();
+ if(!name||!klass||!token){$("loginError").textContent="Nama lengkap, kelas, dan token wajib diisi.";return;}
+ if(token!==EXAM_TOKEN){$("loginError").textContent="Token ujian tidak sesuai.";return;}
+ student={name,klass};order=shuffle(QUESTIONS.map((_,i)=>i));current=0;answers={};remaining=DURATION_SECONDS;active=true;submitted=false;
+ $("loginPanel").classList.add("hidden");$("examPanel").classList.remove("hidden");
+ $("candidateLabel").textContent=`${name} · ${klass}`;
+ renderQuestion();timerId=setInterval(tick,1000);
+}
+function finishExam(reason="Dikumpulkan oleh peserta"){
+ if(!active||submitted)return;
+ active=false;submitted=true;clearInterval(timerId);
+ const correct=order.reduce((n,idx)=>n+(answers[idx]===QUESTIONS[idx].a?1:0),0);
+ const score=correct/QUESTIONS.length*100;
+ const record={name:student.name,klass:student.klass,score:Number(score.toFixed(2)),correct,total:QUESTIONS.length,status:score>=KKM?"Tuntas":"Belum Tuntas",reason,finishedAt:new Date().toLocaleString("id-ID"),timestamp:Date.now()};
+ $("examPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+ $("resultScore").textContent=score.toFixed(2);
+ $("resultStatus").innerHTML=`<span class="status ${score>=KKM?'pass':'fail'}">${score>=KKM?'MEMENUHI KKM · TUNTAS':'BELUM MEMENUHI KKM'}</span>`;
+ $("resultDetail").textContent=`${student.name} · ${student.klass} | Jawaban benar ${correct} dari ${QUESTIONS.length}. KKM: ${KKM}.`;
+ if(reason.includes("tab")||reason.includes("meninggalkan")){$("integrityMessage").textContent="Ujian diakhiri otomatis karena terdeteksi perpindahan tab atau halaman."; $("integrityMessage").classList.remove("hidden");}
+ $("saveMessage").textContent="Menyimpan hasil ujian...";
+ if(firebaseReady&&db){
+  db.ref("boash_informatika_xii/results").push(record).then(()=>$("saveMessage").textContent="Hasil berhasil dikirim ke papan nilai live.").catch(e=>{$("saveMessage").textContent="Gagal mengirim ke database. Hasil disimpan di browser ini.";saveLocal(record);console.error(e);});
+ }else{
+  saveLocal(record);$("saveMessage").textContent="Hasil tersimpan pada browser ini. Untuk papan nilai lintas perangkat, administrator perlu mengaktifkan Firebase.";
+ }
+}
+function saveLocal(record){
+ const key="boash_informatika_xii_local_results";
+ const list=JSON.parse(localStorage.getItem(key)||"[]");list.push(record);localStorage.setItem(key,JSON.stringify(list));renderScores(list);
+}
+$("startBtn").addEventListener("click",startExam);
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(current<QUESTIONS.length-1){current++;renderQuestion();}});
+$("finishBtn").addEventListener("click",()=>{const unanswered=QUESTIONS.length-Object.keys(answers).length;if(unanswered>0&&!confirm(`Masih ada ${unanswered} soal belum dijawab. Tetap kumpulkan?`))return;finishExam();});
+document.addEventListener("visibilitychange",()=>{if(active&&document.hidden)finishExam("Ujian diakhiri otomatis karena terdeteksi perpindahan tab");});
+window.addEventListener("pagehide",()=>{if(active)finishExam("Ujian diakhiri otomatis karena meninggalkan halaman");});
+try{renderScores(JSON.parse(localStorage.getItem("boash_informatika_xii_local_results")||"[]"));}catch(e){}
+setupFirebase();
+</script>
+</body>
+</html>
